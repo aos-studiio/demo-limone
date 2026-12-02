@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trattoria Limone — меню</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6ef;--card:#fffffb;--ink:#1f2a22;--mut:#7a857b;--acc:#2f6b45;--hl:#e8c53a;--line:#e3e4d6;--hd:#1f3a2a;--hdt:#f7f6ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1a251d;--ink:#eef2e8;--mut:#9aa89c;--acc:#7fc596;--line:#2a392e;--hd:#0b110d;--hdt:#eef2e8}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1a251d;--ink:#eef2e8;--mut:#9aa89c;--acc:#7fc596;--line:#2a392e;--hd:#0b110d;--hdt:#eef2e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+header{background:var(--hd);color:var(--hdt);text-align:center;padding:38px 20px 30px;border-bottom:4px solid var(--hl)}
+header small{letter-spacing:.3em;font-size:11px;color:var(--hl);font-weight:600}
+header h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(40px,10vw,64px);margin:6px 0 4px;line-height:1}
+header p{margin:0;opacity:.75;font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 30px}
+section{margin-bottom:26px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;margin:0 0 4px;color:var(--acc)}
+.it{padding:12px 0;border-top:1px solid var(--line)}
+.r{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.n{font-weight:600;font-size:16px}
+.p{font-weight:600;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.d{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.4}
+.t{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;background:var(--hl);color:#2a2a10;padding:2px 7px;border-radius:99px;vertical-align:2px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 36px;line-height:1.6}
+@media print{nav{display:none}section{break-inside:avoid}}
+</style></head><body>
+<header><small>ТРАТТОРИЯ</small><h1>Limone</h1><p>Итальянская кухня · ежедневно 11:00–23:00</p></header>
+<nav id="nav"></nav><main id="m"></main>
+<footer>Цены указаны в рублях<br>Демо-меню: названия блюд и цены вымышлены</footer>
+<script>
+const D=[
+["Закуски",[["Брускетта с томатами","Чабатта, спелые томаты, базилик, оливковое масло",390],["Буррата с томатами","Сливочная буррата, томаты черри, песто",790,"хит"],["Карпаччо из говядины","Руккола, пармезан, каперсы, лимон",690],["Тартар из тунца","Авокадо, кунжут, соус понзу",850],["Сырная тарелка","Три сорта сыра, мёд, орехи, виноград",950]]],
+["Салаты",[["Цезарь с курицей","Романо, куриное филе, пармезан, сухарики",520],["Капрезе","Моцарелла, томаты, базилик",490],["Греческий","Овощи, оливки, фета, оливковое масло",450],["С креветками и авокадо","Микс салатов, авокадо, цитрусовая заправка",690]]],
+["Супы",[["Минестроне","Овощной суп с белой фасолью и пастой",350],["Крем-суп из тыквы","Сливки, тыквенные семечки",380],["Томатный с базиликом","Запечённые томаты, гренки",360]]],
+["Паста",[["Карбонара","Гуанчале, желток, пекорино",590,"хит"],["Болоньезе","Говяжий рагу, томаты, пармезан",570],["Лазанья","Слоёная паста, мясной соус, бешамель",620],["С креветками","Сливочный соус, чеснок, петрушка",760],["Ньокки с грибами","Шампиньоны, сливки, пармезан",640]]],
+["Пицца",[["Маргарита","Томатный соус, моцарелла, базилик",520],["Пепперони","Пикантная колбаса, моцарелла",590,"острое"],["Четыре сыра","Моцарелла, горгонзола, пармезан, чеддер",640],["Прошутто и руккола","Ветчина, руккола, пармезан",680]]],
+["Горячее",[["Стейк рибай","Говядина, овощи гриль, соус на выбор",1890],["Лосось на гриле","Овощи, лимонное масло",1190],["Куриная грудка","Печёные овощи, горчичный соус",650],["Ризотто с грибами","Белые грибы, пармезан",690]]],
+["Десерты",[["Тирамису","Маскарпоне, савоярди, кофе",390,"хит"],["Панна-котта","Ягодный соус",350],["Чизкейк","Классический, с малиной",380],["Джелато","Шарик, на выбор: ваниль, фисташка, шоколад",120]]],
+["Напитки",[["Эспрессо","",150],["Капучино","",220],["Домашний лимонад","Лимон, мята",290],["Морс","Клюква или смородина",190],["Чай","Чёрный, зелёный, травяной",200],["Вино (бокал)","Белое или красное",450]]]
+];
+nav.innerHTML=D.map((d,i)=>`<a href="#s${i}">${d[0]}</a>`).join("");
+m.innerHTML=D.map((d,i)=>`<section id="s${i}"><h2>${d[0]}</h2>${d[1].map(x=>`<div class="it"><div class="r"><span class="n">${x[0]}${x[3]?`<span class="t">${x[3]}</span>`:""}</span><span class="p">${x[2]}&nbsp;₽</span></div>${x[1]?`<p class="d">${x[1]}</p>`:""}</div>`).join("")}</section>`).join("");
+</script></body></html>
